@@ -272,23 +272,9 @@ def exportar_combinacoes(caminho=None):
     fórmula viva da coluna Rótulo (17/09/2026) -- a MESMA lógica de
     casamento (extrair_tipo_pao/extrair_recheios/_carregar_indice) que já
     é usada e testada aqui em Python; só o formato de saída muda, pra caber
-    numa fórmula de planilha (que não tem frozenset).
-
-    Se a planilha não existir ou não puder ser lida (ex: versão hospedada
-    no Render, sem acesso ao caminho local do OneDrive), devolve lista
-    vazia em vez de estourar erro -- o Excel ainda é gerado normalmente,
-    só sem os códigos de rótulo preenchidos na aba "Rótulos (ref)"."""
+    numa fórmula de planilha (que não tem frozenset)."""
     caminho = caminho or config.SKUS_ROTULADAS_PATH
-    if not caminho.exists():
-        print(f"Aviso (rotulo_service): planilha SKUs Rotuladas.xlsx nao encontrada em "
-              f"{caminho} -- Excel vai ser gerado normalmente, so sem os codigos de rotulo.")
-        return []
-    try:
-        indice = _carregar_indice(caminho)
-    except Exception as e:
-        print(f"Aviso (rotulo_service): erro lendo SKUs Rotuladas.xlsx ({e}) -- "
-              f"Excel vai ser gerado normalmente, so sem os codigos de rotulo.")
-        return []
+    indice = _carregar_indice(caminho)
     linhas = []
     for (tipo, recheios), codigo in indice.items():
         if codigo in (None, "__AMBIGUO__"):

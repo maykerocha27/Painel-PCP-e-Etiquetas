@@ -16,13 +16,14 @@ OUTPUT_DIR.mkdir(exist_ok=True)
 
 # Planilha "SKUs Rotuladas.xlsx" (mantida pela Qualidade/Nutrição) -- fonte do
 # código de rótulo mostrado no Roteiro de Cozinha (ver rotulo_service.py).
-# Aponta direto pro arquivo mestre no OneDrive (não uma cópia local), pra
-# nunca ficar desatualizado quando a Qualidade adicionar um rótulo novo. Se
-# o caminho mudar de máquina pra máquina, é só sobrescrever no .env.
+# Por padrão usa a cópia que fica dentro desta pasta (pcp/SKUs Rotuladas.xlsx),
+# pra funcionar tanto local quanto no servidor hospedado (Render). Quando a
+# Qualidade atualizar os rótulos, é só subir a planilha nova aqui de novo.
+# Se quiser apontar pra outro caminho (ex: o arquivo mestre no OneDrive,
+# rodando só localmente), defina SKUS_ROTULADAS_PATH no .env.
 SKUS_ROTULADAS_PATH = Path(os.getenv(
     "SKUS_ROTULADAS_PATH",
-    r"C:\Users\KLE-NTB-009\OneDrive - Kit Lanche Express\4. Supply Chain\2. Produção\2. Qualidade"
-    r"\1. Nutrição\2. Documentos dos Rótulos\Rótulos Prontos\SKUs Rotuladas.xlsx",
+    str(BASE_DIR / "SKUs Rotuladas.xlsx"),
 ))
 
 
